@@ -1,0 +1,141 @@
+root@autodl-container-44074e9a9f-e7e49395:~/NLP-LAB# bash configs/rtx4090_toy.sh
+Using device: cuda
+Loading dataset...
+Train samples: 4750
+Val samples: 250
+Building tokenizers...
+Source vocab size: 15
+Target vocab size: 15
+Creating model...
+Transformer(
+  src_vocab_size=15,
+  tgt_vocab_size=15,
+  d_model=256,
+  encoder_layers=3,
+  decoder_layers=3,
+  parameters=5,529,088
+)
+/root/NLP-LAB/train.py:140: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = GradScaler() if self.use_amp else None
+Starting training for 20 epochs
+Model parameters: 5,529,088
+Training samples: 4750
+Validation samples: 250
+Device: cuda
+Mixed precision: True
+
+Epoch 1:   0%|                     | 0/75 [00:00<?, ?it/s]/root/NLP-LAB/train.py:170: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.use_amp):
+Epoch 1: 100%|█| 75/75 [00:02<00:00, 30.29it/s, loss=1.182
+Epoch 1 - Train loss: 2.8330
+Validating:   0%|                   | 0/4 [00:00<?, ?it/s]/root/NLP-LAB/train.py:234: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=self.use_amp):
+Validating: 100%|███████████| 4/4 [00:00<00:00, 32.43it/s]
+Epoch 1 - Val loss: 1.2480
+  New best model saved (val_loss: 1.2480)
+
+Epoch 2: 100%|█| 75/75 [00:02<00:00, 37.29it/s, loss=0.937
+Epoch 2 - Train loss: 0.9455
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 31.51it/s]
+Epoch 2 - Val loss: 0.7732
+  New best model saved (val_loss: 0.7732)
+
+Epoch 3: 100%|███████████████████████████████████████████| 75/75 [00:01<00:00, 37.72it/s, loss=0.8972, lr=1.26e-03]
+Epoch 3 - Train loss: 0.7789
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 27.32it/s]
+Epoch 3 - Val loss: 0.7945
+
+Epoch 4: 100%|███████████████████████████████████████████| 75/75 [00:02<00:00, 37.33it/s, loss=0.6585, lr=1.68e-03]
+Epoch 4 - Train loss: 0.7611
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 37.69it/s]
+Epoch 4 - Val loss: 0.7222
+  New best model saved (val_loss: 0.7222)
+
+Epoch 5: 100%|███████████████████████████████████████████| 75/75 [00:02<00:00, 35.49it/s, loss=0.7067, lr=2.10e-03]
+Epoch 5 - Train loss: 0.7721
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 35.50it/s]
+Epoch 5 - Val loss: 0.7153
+  New best model saved (val_loss: 0.7153)
+
+Epoch 6: 100%|███████████████████████████████████████████| 75/75 [00:01<00:00, 39.59it/s, loss=0.7827, lr=2.52e-03]
+Epoch 6 - Train loss: 0.7673
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 26.72it/s]
+Epoch 6 - Val loss: 0.7333
+
+Epoch 7: 100%|███████████████████████████████████████████| 75/75 [00:01<00:00, 38.15it/s, loss=0.6811, lr=2.73e-03]
+Epoch 7 - Train loss: 0.8026
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 32.32it/s]
+Epoch 7 - Val loss: 0.7952
+
+Epoch 8: 100%|███████████████████████████████████████████| 75/75 [00:01<00:00, 37.97it/s, loss=0.7189, lr=2.55e-03]
+Epoch 8 - Train loss: 0.8411
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 35.87it/s]
+Epoch 8 - Val loss: 0.7114
+  New best model saved (val_loss: 0.7114)
+
+Epoch 9: 100%|███████████████████████████████████████████| 75/75 [00:02<00:00, 36.79it/s, loss=0.8301, lr=2.41e-03]
+Epoch 9 - Train loss: 0.7851
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 29.61it/s]
+Epoch 9 - Val loss: 0.7239
+
+Epoch 10: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 36.62it/s, loss=0.6870, lr=2.28e-03]
+Epoch 10 - Train loss: 0.7482
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 26.98it/s]
+Epoch 10 - Val loss: 0.6931
+  New best model saved (val_loss: 0.6931)
+
+Epoch 11: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 36.67it/s, loss=1.0333, lr=2.18e-03]
+Epoch 11 - Train loss: 0.7961
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 33.99it/s]
+Epoch 11 - Val loss: 0.8810
+
+Epoch 12: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 36.80it/s, loss=0.7811, lr=2.08e-03]
+Epoch 12 - Train loss: 0.7861
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 34.96it/s]
+Epoch 12 - Val loss: 0.6900
+  New best model saved (val_loss: 0.6900)
+
+Epoch 13: 100%|██████████████████████████████████████████| 75/75 [00:01<00:00, 37.77it/s, loss=0.8103, lr=2.00e-03]
+Epoch 13 - Train loss: 0.7699
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 25.07it/s]
+Epoch 13 - Val loss: 0.7936
+
+Epoch 14: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 36.84it/s, loss=0.6474, lr=1.93e-03]
+Epoch 14 - Train loss: 0.7474
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 28.86it/s]
+Epoch 14 - Val loss: 0.6948
+
+Epoch 15: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 37.21it/s, loss=0.7203, lr=1.86e-03]
+Epoch 15 - Train loss: 0.7226
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 29.53it/s]
+Epoch 15 - Val loss: 0.6357
+  New best model saved (val_loss: 0.6357)
+
+Epoch 16: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 36.43it/s, loss=0.6338, lr=1.80e-03]
+Epoch 16 - Train loss: 0.6923
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 28.84it/s]
+Epoch 16 - Val loss: 0.6854
+
+Epoch 17: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 36.17it/s, loss=0.6739, lr=1.75e-03]
+Epoch 17 - Train loss: 0.6939
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 30.99it/s]
+Epoch 17 - Val loss: 0.6129
+  New best model saved (val_loss: 0.6129)
+
+Epoch 18: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 36.66it/s, loss=0.6611, lr=1.70e-03]
+Epoch 18 - Train loss: 0.6554
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 28.75it/s]
+Epoch 18 - Val loss: 0.6006
+  New best model saved (val_loss: 0.6006)
+
+Epoch 19: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 36.24it/s, loss=0.7384, lr=1.66e-03]
+Epoch 19 - Train loss: 0.6522
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 29.63it/s]
+Epoch 19 - Val loss: 0.6138
+
+Epoch 20: 100%|██████████████████████████████████████████| 75/75 [00:02<00:00, 37.37it/s, loss=0.6789, lr=1.61e-03]
+Epoch 20 - Train loss: 0.6579
+Validating: 100%|████████████████████████████████████████████████████████████████████| 4/4 [00:00<00:00, 33.65it/s]
+Epoch 20 - Val loss: 0.6524
+
+Training completed!

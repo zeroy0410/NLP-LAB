@@ -1,0 +1,221 @@
+{
+  "metadata": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "gpu_memory_gb": 23.54595947265625,
+    "timestamp": "2025-11-30T18:32:06.566447"
+  },
+  "experiments": [
+    {
+      "config": {
+        "d_model": 256,
+        "num_heads": 4,
+        "num_layers": 3,
+        "d_ff": 1024,
+        "src_len": 64,
+        "tgt_len": 64,
+        "batch_size": 64,
+        "num_steps": 50
+      },
+      "standard": {
+        "training": {
+          "total_time_sec": 1.2462683878839016,
+          "time_per_step_ms": 24.925367757678032,
+          "samples_per_sec": 2567.6652245295513,
+          "peak_memory_mb": 807.1689453125,
+          "num_steps": 50,
+          "total_samples": 3200
+        },
+        "inference": {
+          "total_time_sec": 0.29811839386820793,
+          "time_per_step_ms": 5.962367877364159,
+          "samples_per_sec": 10733.990474316908,
+          "peak_memory_mb": 141.318359375,
+          "num_steps": 50,
+          "total_samples": 3200
+        }
+      },
+      "triton": {
+        "training": {
+          "total_time_sec": 1.277608685195446,
+          "time_per_step_ms": 25.55217370390892,
+          "samples_per_sec": 2504.6792786247147,
+          "peak_memory_mb": 807.2158203125,
+          "num_steps": 50,
+          "total_samples": 3200
+        },
+        "inference": {
+          "total_time_sec": 0.2930234707891941,
+          "time_per_step_ms": 5.860469415783882,
+          "samples_per_sec": 10920.626908764358,
+          "peak_memory_mb": 140.611328125,
+          "num_steps": 50,
+          "total_samples": 3200
+        }
+      },
+      "comparison": {
+        "training_speedup": 0.975469564605574,
+        "training_memory_saving_percent": -0.005807334421401963,
+        "inference_speedup": 1.0173874231483633
+      }
+    },
+    {
+      "config": {
+        "d_model": 512,
+        "num_heads": 8,
+        "num_layers": 6,
+        "d_ff": 2048,
+        "src_len": 128,
+        "tgt_len": 128,
+        "batch_size": 32,
+        "num_steps": 50
+      },
+      "standard": {
+        "training": {
+          "total_time_sec": 2.390264607965946,
+          "time_per_step_ms": 47.805292159318924,
+          "samples_per_sec": 669.3819565698874,
+          "peak_memory_mb": 2794.18603515625,
+          "num_steps": 50,
+          "total_samples": 1600
+        },
+        "inference": {
+          "total_time_sec": 0.5282012335956097,
+          "time_per_step_ms": 10.564024671912193,
+          "samples_per_sec": 3029.148548382525,
+          "peak_memory_mb": 558.865234375,
+          "num_steps": 50,
+          "total_samples": 1600
+        }
+      },
+      "triton": {
+        "training": {
+          "total_time_sec": 2.390911877155304,
+          "time_per_step_ms": 47.81823754310608,
+          "samples_per_sec": 669.2007410593789,
+          "peak_memory_mb": 2794.18603515625,
+          "num_steps": 50,
+          "total_samples": 1600
+        },
+        "inference": {
+          "total_time_sec": 0.5327459126710892,
+          "time_per_step_ms": 10.654918253421783,
+          "samples_per_sec": 3003.30788457465,
+          "peak_memory_mb": 558.865234375,
+          "num_steps": 50,
+          "total_samples": 1600
+        }
+      },
+      "comparison": {
+        "training_speedup": 0.9997292793617606,
+        "training_memory_saving_percent": 0.0,
+        "inference_speedup": 0.9914693309373444
+      }
+    },
+    {
+      "config": {
+        "d_model": 512,
+        "num_heads": 8,
+        "num_layers": 6,
+        "d_ff": 2048,
+        "src_len": 256,
+        "tgt_len": 256,
+        "batch_size": 16,
+        "num_steps": 50
+      },
+      "standard": {
+        "training": {
+          "total_time_sec": 2.41251028701663,
+          "time_per_step_ms": 48.2502057403326,
+          "samples_per_sec": 331.60480363766646,
+          "peak_memory_mb": 3226.53515625,
+          "num_steps": 50,
+          "total_samples": 800
+        },
+        "inference": {
+          "total_time_sec": 0.5280654616653919,
+          "time_per_step_ms": 10.561309233307838,
+          "samples_per_sec": 1514.9636893066092,
+          "peak_memory_mb": 598.31884765625,
+          "num_steps": 50,
+          "total_samples": 800
+        }
+      },
+      "triton": {
+        "training": {
+          "total_time_sec": 2.4284345284104347,
+          "time_per_step_ms": 48.568690568208694,
+          "samples_per_sec": 329.4303349094822,
+          "peak_memory_mb": 3226.53515625,
+          "num_steps": 50,
+          "total_samples": 800
+        },
+        "inference": {
+          "total_time_sec": 0.5682458318769932,
+          "time_per_step_ms": 11.364916637539864,
+          "samples_per_sec": 1407.8413868122734,
+          "peak_memory_mb": 598.31884765625,
+          "num_steps": 50,
+          "total_samples": 800
+        }
+      },
+      "comparison": {
+        "training_speedup": 0.9934425897805744,
+        "training_memory_saving_percent": 0.0,
+        "inference_speedup": 0.929290514848336
+      }
+    },
+    {
+      "config": {
+        "d_model": 512,
+        "num_heads": 8,
+        "num_layers": 6,
+        "d_ff": 2048,
+        "src_len": 512,
+        "tgt_len": 512,
+        "batch_size": 8,
+        "num_steps": 50
+      },
+      "standard": {
+        "training": {
+          "total_time_sec": 2.902587156742811,
+          "time_per_step_ms": 58.051743134856224,
+          "samples_per_sec": 137.80809271163005,
+          "peak_memory_mb": 4092.34912109375,
+          "num_steps": 50,
+          "total_samples": 400
+        },
+        "inference": {
+          "total_time_sec": 0.7607239708304405,
+          "time_per_step_ms": 15.21447941660881,
+          "samples_per_sec": 525.8149017748738,
+          "peak_memory_mb": 679.04541015625,
+          "num_steps": 50,
+          "total_samples": 400
+        }
+      },
+      "triton": {
+        "training": {
+          "total_time_sec": 2.8901378512382507,
+          "time_per_step_ms": 57.802757024765015,
+          "samples_per_sec": 138.40170282141526,
+          "peak_memory_mb": 4092.34912109375,
+          "num_steps": 50,
+          "total_samples": 400
+        },
+        "inference": {
+          "total_time_sec": 0.7710415236651897,
+          "time_per_step_ms": 15.420830473303795,
+          "samples_per_sec": 518.7788046726423,
+          "peak_memory_mb": 679.04541015625,
+          "num_steps": 50,
+          "total_samples": 400
+        }
+      },
+      "comparison": {
+        "training_speedup": 1.004307512701938,
+        "training_memory_saving_percent": 0.0,
+        "inference_speedup": 0.9866186806831049
+      }
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+============================================================
+  Attention Performance Benchmark
+  Standard Attention vs Triton Flash Attention
+============================================================
+
+GPU: NVIDIA GeForce RTX 4090
+Date: Sun Nov 30 18:31:54 CST 2025
+
+
+>>> Part 1: Attention Operator Benchmark
+============================================================
+============================================================
+Attention Benchmark: Standard vs Triton Flash Attention
+============================================================
+GPU: NVIDIA GeForce RTX 4090
+CUDA: 12.4
+PyTorch: 2.5.1+cu124
+BF16 Support: True
+
+============================================================
+Config: batch=8, heads=8, seq_len=128, head_dim=64
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  0.114 ms, Peak Memory: 18.1 MB
+  Backward: 0.561 ms, Peak Memory: 59.3 MB
+
+[Triton Flash Attention]
+  Forward:  0.044 ms, Peak Memory: 27.3 MB
+  Backward: 0.311 ms, Peak Memory: 53.3 MB
+
+[Comparison]
+  Forward Speedup:  2.59x
+  Backward Speedup: 1.80x
+  Memory Saving:    10.1%
+
+============================================================
+Config: batch=8, heads=8, seq_len=256, head_dim=64
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  0.093 ms, Peak Memory: 48.3 MB
+  Backward: 0.517 ms, Peak Memory: 126.3 MB
+
+[Triton Flash Attention]
+  Forward:  0.044 ms, Peak Memory: 38.3 MB
+  Backward: 0.455 ms, Peak Memory: 90.3 MB
+
+[Comparison]
+  Forward Speedup:  2.14x
+  Backward Speedup: 1.14x
+  Memory Saving:    28.5%
+
+============================================================
+Config: batch=8, heads=8, seq_len=512, head_dim=64
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  0.253 ms, Peak Memory: 128.5 MB
+  Backward: 2.622 ms, Peak Memory: 348.5 MB
+
+[Triton Flash Attention]
+  Forward:  0.046 ms, Peak Memory: 60.4 MB
+  Backward: 0.905 ms, Peak Memory: 164.4 MB
+
+[Comparison]
+  Forward Speedup:  5.49x
+  Backward Speedup: 2.90x
+  Memory Saving:    52.8%
+
+============================================================
+Config: batch=4, heads=8, seq_len=1024, head_dim=64
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  0.851 ms, Peak Memory: 225.2 MB
+  Backward: 5.403 ms, Peak Memory: 605.3 MB
+
+[Triton Flash Attention]
+  Forward:  0.063 ms, Peak Memory: 60.4 MB
+  Backward: 1.448 ms, Peak Memory: 164.4 MB
+
+[Comparison]
+  Forward Speedup:  13.59x
+  Backward Speedup: 3.73x
+  Memory Saving:    72.8%
+
+============================================================
+Config: batch=2, heads=8, seq_len=2048, head_dim=64
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  2.087 ms, Peak Memory: 420.2 MB
+  Backward: 10.815 ms, Peak Memory: 1120.3 MB
+
+[Triton Flash Attention]
+  Forward:  0.126 ms, Peak Memory: 60.4 MB
+  Backward: 2.446 ms, Peak Memory: 164.4 MB
+
+[Comparison]
+  Forward Speedup:  16.61x
+  Backward Speedup: 4.42x
+  Memory Saving:    85.3%
+
+============================================================
+Config: batch=1, heads=8, seq_len=4096, head_dim=64
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  3.759 ms, Peak Memory: 816.2 MB
+  Backward: 21.565 ms, Peak Memory: 2156.3 MB
+
+[Triton Flash Attention]
+  Forward:  0.218 ms, Peak Memory: 60.4 MB
+  Backward: 4.395 ms, Peak Memory: 164.4 MB
+
+[Comparison]
+  Forward Speedup:  17.23x
+  Backward Speedup: 4.91x
+  Memory Saving:    92.4%
+
+============================================================
+Config: batch=1, heads=8, seq_len=8192, head_dim=64
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  14.898 ms, Peak Memory: 3184.2 MB
+  Backward: 86.200 ms, Peak Memory: 8424.3 MB
+
+[Triton Flash Attention]
+  Forward:  0.658 ms, Peak Memory: 104.5 MB
+  Backward: 16.673 ms, Peak Memory: 312.5 MB
+
+[Comparison]
+  Forward Speedup:  22.65x
+  Backward Speedup: 5.17x
+  Memory Saving:    96.3%
+
+============================================================
+Config: batch=8, heads=8, seq_len=512, head_dim=32
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  0.241 ms, Peak Memory: 120.5 MB
+  Backward: 2.548 ms, Peak Memory: 310.5 MB
+
+[Triton Flash Attention]
+  Forward:  0.044 ms, Peak Memory: 38.4 MB
+  Backward: 0.444 ms, Peak Memory: 90.4 MB
+
+[Comparison]
+  Forward Speedup:  5.51x
+  Backward Speedup: 5.75x
+  Memory Saving:    70.9%
+
+============================================================
+Config: batch=8, heads=8, seq_len=512, head_dim=128
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  0.248 ms, Peak Memory: 144.5 MB
+  Backward: 2.788 ms, Peak Memory: 456.5 MB
+
+[Triton Flash Attention]
+  Forward:  0.093 ms, Peak Memory: 104.4 MB
+  Backward: 2.441 ms, Peak Memory: 312.4 MB
+
+[Comparison]
+  Forward Speedup:  2.67x
+  Backward Speedup: 1.14x
+  Memory Saving:    31.6%
+
+============================================================
+Config: batch=4, heads=16, seq_len=512, head_dim=64
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  0.250 ms, Peak Memory: 128.5 MB
+  Backward: 2.607 ms, Peak Memory: 348.5 MB
+
+[Triton Flash Attention]
+  Forward:  0.045 ms, Peak Memory: 60.4 MB
+  Backward: 0.852 ms, Peak Memory: 164.4 MB
+
+[Comparison]
+  Forward Speedup:  5.53x
+  Backward Speedup: 3.06x
+  Memory Saving:    52.8%
+
+============================================================
+Config: batch=4, heads=32, seq_len=256, head_dim=64
+Causal: True, dtype: torch.bfloat16
+============================================================
+
+[Standard Attention]
+  Forward:  0.093 ms, Peak Memory: 80.3 MB
+  Backward: 0.926 ms, Peak Memory: 236.3 MB
+
+[Triton Flash Attention]
+  Forward:  0.044 ms, Peak Memory: 60.4 MB
+  Backward: 0.588 ms, Peak Memory: 164.4 MB
+
+[Comparison]
+  Forward Speedup:  2.11x
+  Backward Speedup: 1.58x
+  Memory Saving:    30.4%
+
+================================================================================
+BENCHMARK SUMMARY
+================================================================================
+
+Config                              Std Fwd      Tri Fwd      Speedup    Mem Save  
+--------------------------------------------------------------------------------
+(8,8,128,64)                        0.11ms       0.04ms       2.59x      10.1%     
+(8,8,256,64)                        0.09ms       0.04ms       2.14x      28.5%     
+(8,8,512,64)                        0.25ms       0.05ms       5.49x      52.8%     
+(4,8,1024,64)                       0.85ms       0.06ms       13.59x     72.8%     
+(2,8,2048,64)                       2.09ms       0.13ms       16.61x     85.3%     
+(1,8,4096,64)                       3.76ms       0.22ms       17.23x     92.4%     
+(1,8,8192,64)                       14.90ms      0.66ms       22.65x     96.3%     
+(8,8,512,32)                        0.24ms       0.04ms       5.51x      70.9%     
+(8,8,512,128)                       0.25ms       0.09ms       2.67x      31.6%     
+(4,16,512,64)                       0.25ms       0.05ms       5.53x      52.8%     
+(4,32,256,64)                       0.09ms       0.04ms       2.11x      30.4%     
+
+Results saved to: /root/NLP-LAB/benchmark/results/attention_benchmark.json
+
+>>> Part 2: Model Training Benchmark
+============================================================
+======================================================================
+Model Training Benchmark: Standard vs Triton Flash Attention
+======================================================================
+GPU: NVIDIA GeForce RTX 4090
+Memory: 23.5 GB
+
+======================================================================
+Experiment Config:
+  Model: d_model=256, heads=4, layers=3
+  Sequence: src_len=64, tgt_len=64
+  Batch size: 64
+======================================================================
+
+[Standard Attention]
+  Model parameters: 8,081,408
+  Training benchmark...
+  Warming up...
+  Running 50 training steps...
+    Time/step: 24.93 ms
+    Throughput: 2567.7 samples/sec
+    Peak Memory: 807.2 MB
+  Inference benchmark...
+    Time/step: 5.96 ms
+    Throughput: 10734.0 samples/sec
+    Peak Memory: 141.3 MB
+
+[Triton Flash Attention]
+  Model parameters: 8,081,408
+  Training benchmark...
+  Warming up...
+  Running 50 training steps...
+    Time/step: 25.55 ms
+    Throughput: 2504.7 samples/sec
+    Peak Memory: 807.2 MB
+  Inference benchmark...
+    Time/step: 5.86 ms
+    Throughput: 10920.6 samples/sec
+    Peak Memory: 140.6 MB
+
+[Comparison]
+  Training Speedup:  0.98x
+  Training Memory:   -0.0% saved
+  Inference Speedup: 1.02x
+
+======================================================================
+Experiment Config:
+  Model: d_model=512, heads=8, layers=6
+  Sequence: src_len=128, tgt_len=128
+  Batch size: 32
+======================================================================
+
+[Standard Attention]
+  Model parameters: 49,223,680
+  Training benchmark...
+  Warming up...
+  Running 50 training steps...
+    Time/step: 47.81 ms
+    Throughput: 669.4 samples/sec
+    Peak Memory: 2794.2 MB
+  Inference benchmark...
+    Time/step: 10.56 ms
+    Throughput: 3029.1 samples/sec
+    Peak Memory: 558.9 MB
+
+[Triton Flash Attention]
+  Model parameters: 49,223,680
+  Training benchmark...
+  Warming up...
+  Running 50 training steps...
+    Time/step: 47.82 ms
+    Throughput: 669.2 samples/sec
+    Peak Memory: 2794.2 MB
+  Inference benchmark...
+    Time/step: 10.65 ms
+    Throughput: 3003.3 samples/sec
+    Peak Memory: 558.9 MB
+
+[Comparison]
+  Training Speedup:  1.00x
+  Training Memory:   0.0% saved
+  Inference Speedup: 0.99x
+
+======================================================================
+Experiment Config:
+  Model: d_model=512, heads=8, layers=6
+  Sequence: src_len=256, tgt_len=256
+  Batch size: 16
+======================================================================
+
+[Standard Attention]
+  Model parameters: 49,223,680
+  Training benchmark...
+  Warming up...
+  Running 50 training steps...
+    Time/step: 48.25 ms
+    Throughput: 331.6 samples/sec
+    Peak Memory: 3226.5 MB
+  Inference benchmark...
+    Time/step: 10.56 ms
+    Throughput: 1515.0 samples/sec
+    Peak Memory: 598.3 MB
+
+[Triton Flash Attention]
+  Model parameters: 49,223,680
+  Training benchmark...
+  Warming up...
+  Running 50 training steps...
+    Time/step: 48.57 ms
+    Throughput: 329.4 samples/sec
+    Peak Memory: 3226.5 MB
+  Inference benchmark...
+    Time/step: 11.36 ms
+    Throughput: 1407.8 samples/sec
+    Peak Memory: 598.3 MB
+
+[Comparison]
+  Training Speedup:  0.99x
+  Training Memory:   0.0% saved
+  Inference Speedup: 0.93x
+
+======================================================================
+Experiment Config:
+  Model: d_model=512, heads=8, layers=6
+  Sequence: src_len=512, tgt_len=512
+  Batch size: 8
+======================================================================
+
+[Standard Attention]
+  Model parameters: 49,223,680
+  Training benchmark...
+  Warming up...
+  Running 50 training steps...
+    Time/step: 58.05 ms
+    Throughput: 137.8 samples/sec
+    Peak Memory: 4092.3 MB
+  Inference benchmark...
+    Time/step: 15.21 ms
+    Throughput: 525.8 samples/sec
+    Peak Memory: 679.0 MB
+
+[Triton Flash Attention]
+  Model parameters: 49,223,680
+  Training benchmark...
+  Warming up...
+  Running 50 training steps...
+    Time/step: 57.80 ms
+    Throughput: 138.4 samples/sec
+    Peak Memory: 4092.3 MB
+  Inference benchmark...
+    Time/step: 15.42 ms
+    Throughput: 518.8 samples/sec
+    Peak Memory: 679.0 MB
+
+[Comparison]
+  Training Speedup:  1.00x
+  Training Memory:   0.0% saved
+  Inference Speedup: 0.99x
+
+================================================================================
+SUMMARY
+================================================================================
+
+Config                                   Std Train       Tri Train       Speedup   
+--------------------------------------------------------------------------------
+d=256,h=4,seq=64,bs=64                   2567.7/s        2504.7/s        0.98x     
+d=512,h=8,seq=128,bs=32                  669.4/s         669.2/s         1.00x     
+d=512,h=8,seq=256,bs=16                  331.6/s         329.4/s         0.99x     
+d=512,h=8,seq=512,bs=8                   137.8/s         138.4/s         1.00x     
+
+Results saved to: /root/NLP-LAB/benchmark/results/training_benchmark.json
+
+============================================================
+  Benchmark Complete!
+  Results saved to: benchmark/results/
+============================================================

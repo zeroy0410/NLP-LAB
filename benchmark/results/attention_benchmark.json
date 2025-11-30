@@ -1,0 +1,330 @@
+{
+  "metadata": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "cuda_version": "12.4",
+    "pytorch_version": "2.5.1+cu124",
+    "dtype": "torch.bfloat16",
+    "timestamp": "2025-11-30T18:31:55.890540"
+  },
+  "results": [
+    {
+      "config": {
+        "batch_size": 8,
+        "num_heads": 8,
+        "seq_len": 128,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 0.1144961267709732,
+        "forward_memory_mb": 18.140625,
+        "backward_ms": 0.5606135353446007,
+        "backward_memory_mb": 59.26611328125,
+        "total_ms": 0.6751096621155739
+      },
+      "triton": {
+        "forward_ms": 0.0442354753613472,
+        "forward_memory_mb": 27.28125,
+        "backward_ms": 0.31098822752634686,
+        "backward_memory_mb": 53.28173828125,
+        "total_ms": 0.35522370288769406
+      },
+      "comparison": {
+        "forward_speedup": 2.5883326862814617,
+        "backward_speedup": 1.8026841073818642,
+        "memory_saving_percent": 10.09746492333803
+      }
+    },
+    {
+      "config": {
+        "batch_size": 8,
+        "num_heads": 8,
+        "seq_len": 256,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 0.09328454732894897,
+        "forward_memory_mb": 48.3125,
+        "backward_ms": 0.5173284560441971,
+        "backward_memory_mb": 126.31298828125,
+        "total_ms": 0.6106130033731461
+      },
+      "triton": {
+        "forward_ms": 0.04354659467935562,
+        "forward_memory_mb": 38.3125,
+        "backward_ms": 0.4547776033480962,
+        "backward_memory_mb": 90.31298828125,
+        "total_ms": 0.4983241980274518
+      },
+      "comparison": {
+        "forward_speedup": 2.1421777756866236,
+        "backward_speedup": 1.1375416296572176,
+        "memory_saving_percent": 28.500632033059002
+      }
+    },
+    {
+      "config": {
+        "batch_size": 8,
+        "num_heads": 8,
+        "seq_len": 512,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 0.25254420936107635,
+        "forward_memory_mb": 128.5,
+        "backward_ms": 2.621852792799473,
+        "backward_memory_mb": 348.5009765625,
+        "total_ms": 2.874397002160549
+      },
+      "triton": {
+        "forward_ms": 0.046038031578063965,
+        "forward_memory_mb": 60.375,
+        "backward_ms": 0.9047206491231918,
+        "backward_memory_mb": 164.37548828125,
+        "total_ms": 0.9507586807012558
+      },
+      "comparison": {
+        "forward_speedup": 5.485556195704243,
+        "backward_speedup": 2.8979694398933376,
+        "memory_saving_percent": 52.83356451319127
+      }
+    },
+    {
+      "config": {
+        "batch_size": 4,
+        "num_heads": 8,
+        "seq_len": 1024,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 0.8510241657495499,
+        "forward_memory_mb": 225.25,
+        "backward_ms": 5.402565933763981,
+        "backward_memory_mb": 605.2509765625,
+        "total_ms": 6.253590099513531
+      },
+      "triton": {
+        "forward_ms": 0.06263371556997299,
+        "forward_memory_mb": 60.375,
+        "backward_ms": 1.4483169962962468,
+        "backward_memory_mb": 164.37548828125,
+        "total_ms": 1.5109507118662198
+      },
+      "comparison": {
+        "forward_speedup": 13.58731727800508,
+        "backward_speedup": 3.73023719778188,
+        "memory_saving_percent": 72.84176405384517
+      }
+    },
+    {
+      "config": {
+        "batch_size": 2,
+        "num_heads": 8,
+        "seq_len": 2048,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 2.0872315019369125,
+        "forward_memory_mb": 420.25,
+        "backward_ms": 10.815363563597202,
+        "backward_memory_mb": 1120.2509765625,
+        "total_ms": 12.902595065534115
+      },
+      "triton": {
+        "forward_ms": 0.12565642595291138,
+        "forward_memory_mb": 60.375,
+        "backward_ms": 2.4457063525915146,
+        "backward_memory_mb": 164.37548828125,
+        "total_ms": 2.571362778544426
+      },
+      "comparison": {
+        "forward_speedup": 16.61062286395989,
+        "backward_speedup": 4.42218402554217,
+        "memory_saving_percent": 85.32690515605373
+      }
+    },
+    {
+      "config": {
+        "batch_size": 1,
+        "num_heads": 8,
+        "seq_len": 4096,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 3.758666291832924,
+        "forward_memory_mb": 816.25,
+        "backward_ms": 21.56468126922846,
+        "backward_memory_mb": 2156.2509765625,
+        "total_ms": 25.323347561061382
+      },
+      "triton": {
+        "forward_ms": 0.21817166358232498,
+        "forward_memory_mb": 60.375,
+        "backward_ms": 4.394857461253802,
+        "backward_memory_mb": 164.37548828125,
+        "total_ms": 4.613029124836127
+      },
+      "comparison": {
+        "forward_speedup": 17.2280223293738,
+        "backward_speedup": 4.9067987891184766,
+        "memory_saving_percent": 92.37679240181504
+      }
+    },
+    {
+      "config": {
+        "batch_size": 1,
+        "num_heads": 8,
+        "seq_len": 8192,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 14.89780530333519,
+        "forward_memory_mb": 3184.25,
+        "backward_ms": 86.20029892772436,
+        "backward_memory_mb": 8424.2509765625,
+        "total_ms": 101.09810423105955
+      },
+      "triton": {
+        "forward_ms": 0.6577397510409355,
+        "forward_memory_mb": 104.5,
+        "backward_ms": 16.673255090912182,
+        "backward_memory_mb": 312.50048828125,
+        "total_ms": 17.330994841953117
+      },
+      "comparison": {
+        "forward_speedup": 22.64999991221148,
+        "backward_speedup": 5.1699742166548,
+        "memory_saving_percent": 96.29046559568711
+      }
+    },
+    {
+      "config": {
+        "batch_size": 8,
+        "num_heads": 8,
+        "seq_len": 512,
+        "head_dim": 32,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 0.24050943553447723,
+        "forward_memory_mb": 120.5,
+        "backward_ms": 2.54842396825552,
+        "backward_memory_mb": 310.5009765625,
+        "total_ms": 2.788933403789997
+      },
+      "triton": {
+        "forward_ms": 0.043667107820510864,
+        "forward_memory_mb": 38.375,
+        "backward_ms": 0.44356249272823334,
+        "backward_memory_mb": 90.37548828125,
+        "total_ms": 0.4872296005487442
+      },
+      "comparison": {
+        "forward_speedup": 5.507794024808477,
+        "backward_speedup": 5.745354961328788,
+        "memory_saving_percent": 70.89365409352955
+      }
+    },
+    {
+      "config": {
+        "batch_size": 8,
+        "num_heads": 8,
+        "seq_len": 512,
+        "head_dim": 128,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 0.24830490350723267,
+        "forward_memory_mb": 144.5,
+        "backward_ms": 2.787700667977333,
+        "backward_memory_mb": 456.50048828125,
+        "total_ms": 3.0360055714845657
+      },
+      "triton": {
+        "forward_ms": 0.09286731481552124,
+        "forward_memory_mb": 104.375,
+        "backward_ms": 2.440956234931946,
+        "backward_memory_mb": 312.37548828125,
+        "total_ms": 2.533823549747467
+      },
+      "comparison": {
+        "forward_speedup": 2.6737599121982214,
+        "backward_speedup": 1.1420527038064878,
+        "memory_saving_percent": 31.57170774178988
+      }
+    },
+    {
+      "config": {
+        "batch_size": 4,
+        "num_heads": 16,
+        "seq_len": 512,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 0.2499198168516159,
+        "forward_memory_mb": 128.5,
+        "backward_ms": 2.6068875566124916,
+        "backward_memory_mb": 348.5009765625,
+        "total_ms": 2.8568073734641075
+      },
+      "triton": {
+        "forward_ms": 0.045153722167015076,
+        "forward_memory_mb": 60.375,
+        "backward_ms": 0.8521684755881628,
+        "backward_memory_mb": 164.37548828125,
+        "total_ms": 0.8973221977551779
+      },
+      "comparison": {
+        "forward_speedup": 5.534866337867115,
+        "backward_speedup": 3.059122264307219,
+        "memory_saving_percent": 52.83356451319127
+      }
+    },
+    {
+      "config": {
+        "batch_size": 4,
+        "num_heads": 32,
+        "seq_len": 256,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "torch.bfloat16"
+      },
+      "standard": {
+        "forward_ms": 0.09318411350250244,
+        "forward_memory_mb": 80.3125,
+        "backward_ms": 0.9262729436159134,
+        "backward_memory_mb": 236.31298828125,
+        "total_ms": 1.0194570571184158
+      },
+      "triton": {
+        "forward_ms": 0.044132545590400696,
+        "forward_memory_mb": 60.375,
+        "backward_ms": 0.5878853301207224,
+        "backward_memory_mb": 164.37548828125,
+        "total_ms": 0.6320178757111231
+      },
+      "comparison": {
+        "forward_speedup": 2.1114601991771575,
+        "backward_speedup": 1.575601390539381,
+        "memory_saving_percent": 30.441619194617836
+      }
+    }
+  ]
+}
